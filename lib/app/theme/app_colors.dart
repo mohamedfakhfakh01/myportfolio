@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Palette de couleurs centralisée de MyPortfolio — **thème sombre élégant**.
+/// Palette de couleurs centralisée de MyPortfolio — **indigo/violet**, en
+/// thème **clair** (par défaut) et sombre.
 ///
 /// Toutes les couleurs vivent ICI (principe « une seule source de vérité ») :
 /// changer l'accent se fait en un seul endroit, toute l'app suit.
@@ -33,6 +34,10 @@ class AppColors {
   // qui écrivent `AppColors.surface`, `AppColors.textSecondary`, etc. n'ont
   // ainsi rien à changer : ils lisent toujours la bonne valeur du moment.
   // (Choix volontairement simple : une seule palette globale commutable.)
+  //
+  // Les valeurs de départ ci-dessous (sombres) ne sont jamais affichées :
+  // `ThemeController` appelle [applyBrightness] avant le premier rendu, avec
+  // le thème clair par défaut ou le thème mémorisé.
 
   /// Fond général des écrans.
   static Color background = _backgroundDark;

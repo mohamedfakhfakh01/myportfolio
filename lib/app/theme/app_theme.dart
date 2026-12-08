@@ -3,14 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Thème global de MyPortfolio (Material 3, **sombre**).
+/// Thème global de MyPortfolio (Material 3), en **clair** (par défaut) et sombre.
 ///
 /// Un « thème » dans Flutter, c'est l'ensemble des styles par défaut appliqués
 /// automatiquement à tous les widgets : couleurs, police, forme des boutons,
 /// style des champs de saisie, etc. En le centralisant ici, on garantit la
 /// COHÉRENCE visuelle : tous les boutons se ressemblent, tous les champs aussi.
 ///
-/// Classe non instanciable (constructeur privé) : on utilise `AppTheme.dark`.
+/// Classe non instanciable (constructeur privé) : on utilise
+/// `AppTheme.themeFor(brightness)`, appelé par `app.dart`.
 class AppTheme {
   AppTheme._();
 
@@ -70,7 +71,8 @@ class AppTheme {
     return base.copyWith(
       textTheme: textTheme,
 
-      // Barre supérieure : fond sombre (surface), texte clair, sans ombre.
+      // Barre supérieure : fond surface (blanc en clair, ardoise en sombre),
+      // texte principal du thème, sans ombre.
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.textPrimary,
@@ -138,7 +140,8 @@ class AppTheme {
         ),
       ),
 
-      // Champs de saisie : fond sombre, bordure grise, bordure violette au focus.
+      // Champs de saisie : fond de l'écran, bordure grise, bordure indigo au
+      // focus (lisible dans les deux thèmes).
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.background,
@@ -159,7 +162,7 @@ class AppTheme {
       ),
 
       // Cartes : fond surface, coins arrondis, fine bordure + ombre douce
-      // ambiante (niveau de profondeur du design Stitch). L'ombre est quasi
+      // ambiante (niveau de profondeur du design). L'ombre est quasi
       // invisible en thème sombre, elle donne surtout du relief en clair.
       cardTheme: CardThemeData(
         color: AppColors.surface,

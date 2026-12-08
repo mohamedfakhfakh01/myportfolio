@@ -14,7 +14,7 @@ import 'app_colors.dart';
 class ThemeController extends ChangeNotifier {
   Brightness _brightness = Brightness.light;
 
-  /// Luminosité actuelle (clair par défaut, comme le design Stitch).
+  /// Luminosité actuelle (clair par défaut).
   Brightness get brightness => _brightness;
 
   /// Vrai si le thème sombre est actif.
