@@ -150,12 +150,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String githubSummary(int count, int stars) {
-    return '$count dépôts · $stars étoiles';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépôts',
+      one: '$count dépôt',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars étoiles',
+      one: '$stars étoile',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
   String githubSummaryPartial(int count, int stars) {
-    return 'Plus de $count dépôts · au moins $stars étoiles';
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars étoiles',
+      one: '$stars étoile',
+    );
+    return 'Plus de $count dépôts · au moins $_temp0';
   }
 
   @override
@@ -317,7 +335,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String profileCompletionSubtitle(int done, int total) {
-    return '$done éléments sur $total renseignés';
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done éléments sur $total renseignés',
+      one: '$done élément sur $total renseigné',
+    );
+    return '$_temp0';
   }
 
   @override

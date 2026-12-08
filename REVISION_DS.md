@@ -15,12 +15,21 @@
 | 1 | J'ouvre l'app | « L'accueil liste les **deux portfolios**, Mohamed et Houssain. » | Structure (2) |
 | 2 | Je touche Mohamed | « Route nommée `/profil` : identité, filière, bio, contact, compétences, projets, expérience, formation. » | Navigation (2) + Informations (2) |
 | 3 | Je touche un projet, puis ← | « Route `/projet` ; le retour revient au profil. » | Navigation |
-| 4 | « Ajouter un CV », je remplis nom + filière, « Créer » | « **C**reate : le portfolio apparaît dans la liste. » | CRUD (3) |
-| 5 | Je modifie (crayon) puis j'enregistre | « **U**pdate, avec validation des champs. » | CRUD |
-| 6 | Corbeille → confirmation → Supprimer | « **D**elete, avec confirmation avant l'action destructive. » | CRUD |
-| 7 | Je **ferme complètement l'app** et je la rouvre | « Les données sont restées : elles sont dans une **base SQLite** sur le téléphone. » | Persistance (2) |
-| 8 | Profil de Mohamed → « Dépôts GitHub » | « Appel à l'**API REST GitHub** : chargement, affichage, gestion d'erreur. » | API REST (2) |
-| 9 | Mode avion, puis « Réessayer » | « Hors ligne, un message clair et un bouton Réessayer, pas un plantage. » | API REST |
+| 4 | « Ajouter un CV », je remplis nom + filière, « Créer le portfolio » | « **C**reate : le portfolio apparaît dans la liste. » | CRUD (3) |
+| 5 | Je **ferme complètement l'app** (balayer vers le haut) et je la rouvre | « Le portfolio que je viens de créer est **toujours là** : il est dans une **base SQLite** sur le téléphone. » | Persistance (2) |
+| 6 | Je l'ouvre, crayon, je tape un e-mail faux (`test`) → « Enregistrer » | « Validation : le message s'affiche sous le champ, rien n'est enregistré. » | CRUD |
+| 7 | Je vide l'e-mail, j'ajoute une localisation, « Enregistrer » | « **U**pdate : le profil et le % de complétion se mettent à jour. » | CRUD |
+| 8 | ← accueil, corbeille → confirmation → Supprimer | « **D**elete, avec confirmation qui nomme le portfolio. » | CRUD |
+| 9 | Profil de Mohamed → « Dépôts GitHub » (tout en bas) | « Appel à l'**API REST GitHub** : chargement, affichage, gestion d'erreur. » | API REST (2) |
+| 10 | ← accueil, **mode avion**, PUIS je rouvre Mohamed → « Dépôts GitHub » ; je coupe le mode avion → « Réessayer » | « Hors ligne : un message clair et un bouton Réessayer, pas un plantage. » | API REST |
+
+> ⚠️ **Étape 10, l'ordre compte** : les dépôts sont demandés **une seule fois, à l'ouverture du
+> profil** (`initState`). Si on passe en mode avion alors qu'ils sont déjà affichés, rien ne change
+> et il n'y a pas de « Réessayer ». Il faut donc activer le mode avion **avant** d'ouvrir le profil.
+> (Bonne question possible de la prof : « pourquoi dans `initState` et pas dans `build` ? » → voir 3.)
+>
+> Répétition faite le 8 déc. 2026 sur simulateur : étapes 1 à 9 conformes. L'étape 10 est à
+> répéter **sur l'iPhone** (le simulateur partage le Wi-Fi du Mac).
 
 ---
 
@@ -153,7 +162,7 @@ La carte d'identité du projet : nom, version, **dépendances** (provider, sqfli
   qui refuse (`nameExists`), et le bouton désactivé pendant l'enregistrement (double appui).
 - **Que se passe-t-il sans internet ?** Tout fonctionne (les données sont locales) sauf GitHub,
   qui affiche un message et « Réessayer ».
-- **Comment savez-vous que ça marche ?** **226 tests automatiques** (`flutter test`), relancés par
+- **Comment savez-vous que ça marche ?** **230 tests automatiques** (`flutter test`), relancés par
   GitHub à chaque envoi de code (la CI, `.github/workflows/ci.yml`).
 - **Comment le code est-il organisé ?** Par fonctionnalité (`lib/features/portfolio`,
   `lib/features/github`), et dans chacune : `data/` (stockage, API), `providers/` (état),

@@ -49,8 +49,8 @@
   "githubErrorTimeout": "Request timed out. Check your connection and try again.",
   "githubErrorOffline": "Couldn't reach GitHub (connection?).",
   "githubErrorUnexpected": "GitHub sent an unexpected response. Try again later.",
-  "githubSummary": "{count} repos · {stars} stars",
-  "githubSummaryPartial": "More than {count} repos · at least {stars} stars",
+  "githubSummary": "{count, plural, one{{count} repo} other{{count} repos}} · {stars, plural, one{{stars} star} other{{stars} stars}}",
+  "githubSummaryPartial": "More than {count} repos · at least {stars, plural, one{{stars} star} other{{stars} stars}}",
   "githubMainLanguage": "Main language: {language}",
   "githubLastUpdate": "Last update: {date}",
 

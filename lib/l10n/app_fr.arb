@@ -52,14 +52,14 @@
   "githubErrorTimeout": "Délai dépassé. Vérifie ta connexion et réessaie.",
   "githubErrorOffline": "Impossible de contacter GitHub (connexion ?).",
   "githubErrorUnexpected": "GitHub a renvoyé une réponse inattendue. Réessaie plus tard.",
-  "githubSummary": "{count} dépôts · {stars} étoiles",
+  "githubSummary": "{count, plural, one{{count} dépôt} other{{count} dépôts}} · {stars, plural, one{{stars} étoile} other{{stars} étoiles}}",
   "@githubSummary": {
     "placeholders": {
       "count": { "type": "int" },
       "stars": { "type": "int" }
     }
   },
-  "githubSummaryPartial": "Plus de {count} dépôts · au moins {stars} étoiles",
+  "githubSummaryPartial": "Plus de {count} dépôts · au moins {stars, plural, one{{stars} étoile} other{{stars} étoiles}}",
   "@githubSummaryPartial": {"placeholders": {"count": {"type": "int"}, "stars": {"type": "int"}}},
   "githubMainLanguage": "Langage principal : {language}",
   "@githubMainLanguage": {
@@ -131,7 +131,7 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "profileCompletionTitle": "Complétion du profil",
-  "profileCompletionSubtitle": "{done} éléments sur {total} renseignés",
+  "profileCompletionSubtitle": "{done, plural, one{{done} élément sur {total} renseigné} other{{done} éléments sur {total} renseignés}}",
   "@profileCompletionSubtitle": {
     "placeholders": {
       "done": { "type": "int" },

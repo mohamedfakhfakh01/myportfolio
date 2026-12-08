@@ -365,13 +365,13 @@ abstract class AppLocalizations {
   /// No description provided for @githubSummary.
   ///
   /// In fr, this message translates to:
-  /// **'{count} dépôts · {stars} étoiles'**
+  /// **'{count, plural, one{{count} dépôt} other{{count} dépôts}} · {stars, plural, one{{stars} étoile} other{{stars} étoiles}}'**
   String githubSummary(int count, int stars);
 
   /// No description provided for @githubSummaryPartial.
   ///
   /// In fr, this message translates to:
-  /// **'Plus de {count} dépôts · au moins {stars} étoiles'**
+  /// **'Plus de {count} dépôts · au moins {stars, plural, one{{stars} étoile} other{{stars} étoiles}}'**
   String githubSummaryPartial(int count, int stars);
 
   /// No description provided for @githubMainLanguage.
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileCompletionSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'{done} éléments sur {total} renseignés'**
+  /// **'{done, plural, one{{done} élément sur {total} renseigné} other{{done} éléments sur {total} renseignés}}'**
   String profileCompletionSubtitle(int done, int total);
 
   /// No description provided for @completionMissingTitle.

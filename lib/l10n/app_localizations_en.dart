@@ -148,12 +148,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String githubSummary(int count, int stars) {
-    return '$count repos · $stars stars';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repos',
+      one: '$count repo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '$stars star',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
   String githubSummaryPartial(int count, int stars) {
-    return 'More than $count repos · at least $stars stars';
+    String _temp0 = intl.Intl.pluralLogic(
+      stars,
+      locale: localeName,
+      other: '$stars stars',
+      one: '$stars star',
+    );
+    return 'More than $count repos · at least $_temp0';
   }
 
   @override

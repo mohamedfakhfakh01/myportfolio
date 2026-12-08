@@ -55,7 +55,7 @@ encore le garde jusqu'à ce que l'utilisateur le supprime (corbeille) ; il ne re
 export PATH="$HOME/flutter/bin:$PATH"      # Flutter n'est PAS dans le PATH
 
 flutter analyze                             # 0 erreur attendu
-flutter test                                # 226 tests
+flutter test                                # 230 tests
 flutter gen-l10n                            # APRÈS toute modif des .arb
 flutter run -d 87E626E0-E743-44A6-8A48-AA716FD7851B --debug   # simulateur iPhone 18 Pro Max
 flutter build ios --release                 # puis: flutter install -d <udid> --release
@@ -180,6 +180,10 @@ iPhone physique « iPhone de fakh » `00008120-000664510C70201E`.
 34. **Le SDK Flutter peut disparaître** (cas réel, déc. 2026 : `~/flutter` et `~/.pub-cache` vidés,
     disque à 95 %). Réinstaller **la version de la CI** : `git clone --depth 1 --branch 3.47.4
     https://github.com/flutter/flutter.git ~/flutter`, puis `flutter pub get`.
+35. **Tout texte qui affiche un nombre passe par un pluriel ICU** dans les `.arb` :
+    `{n, plural, one{{n} dépôt} other{{n} dépôts}}`. En français **0 et 1 sont au singulier**
+    (« 0 étoile »), en anglais 0 est au pluriel (« 0 stars »). Cas réel : « 1 éléments sur 11
+    renseignés » vu en répétition de la démo. Gardé par `test/l10n_plural_test.dart`.
 
 ---
 
@@ -335,6 +339,7 @@ Aucune : l'application ne contacte que l'API GitHub publique, sans clé.
 | Clôture | 20 nov. 2026 | Version 1.5.1 sur l'iPhone ; CI rouge (Flutter 3.50 sur GitHub ≠ 3.47.4 en local) réparée en figeant la version : verte |
 | Bilan DS | 23 nov. 2026 | Comparaison au barème de la prof : routes nommées (`app_routes.dart`), formulaire de 1 143 lignes découpé en 6 fichiers, 4 listes dupliquées → `DraftListSection` (220 tests) ; fiche de révision `REVISION_DS.md` pour les questions individuelles (à tenir à jour si le code change) |
 | Thème instantané | 8 déc. 2026 | La barre du bas ne changeait de thème qu'au changement d'onglet : corrigé + test de bascule sur les 3 onglets (226 tests) ; Flutter 3.47.4 réinstallé (SDK disparu) |
+| Répétition démo | 8 déc. 2026 | Démo répétée sur simulateur (fiche `REVISION_DS.md` réordonnée : mode avion AVANT d'ouvrir le profil) ; accords « 1 élément », « 1 dépôt », « 0 étoile » corrigés en FR/EN (230 tests) |
 
 ---
 

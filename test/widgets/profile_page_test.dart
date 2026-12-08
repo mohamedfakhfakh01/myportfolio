@@ -206,7 +206,7 @@ void main() {
 
       expect(find.text('Bonjour, Bob'), findsOneWidget);
       expect(find.text('0%'), findsOneWidget);
-      expect(find.text('0 éléments sur 11 renseignés'), findsOneWidget);
+      expect(find.text('0 élément sur 11 renseigné'), findsOneWidget);
       expect(
         find.text('Aucune compétence. Appuie sur + pour en ajouter une.'),
         findsOneWidget,
