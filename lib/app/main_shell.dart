@@ -1,12 +1,14 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../features/portfolio/presentation/pages/home_page.dart';
 import '../l10n/app_localizations.dart';
 import 'about_page.dart';
 import 'settings_page.dart';
 import 'theme/app_colors.dart';
+import 'theme/theme_controller.dart';
 
 /// Coquille principale de l'application : une **barre de navigation flottante**
 /// claire, dont l'onglet actif est une pilule en dégradé indigo → violet.
@@ -33,6 +35,12 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
+    // La barre flottante lit la palette globale `AppColors` (fond, bordure,
+    // texte des onglets), qui ne prévient personne quand elle change : sans
+    // cet abonnement, la coquille n'était pas redessinée à la bascule
+    // clair/sombre et la barre gardait l'ancien thème jusqu'au prochain
+    // changement d'onglet.
+    context.watch<ThemeController>();
     return Scaffold(
       // Le contenu passe DERRIÈRE la nav flottante → effet verre dépoli.
       extendBody: true,

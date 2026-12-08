@@ -153,7 +153,7 @@ La carte d'identité du projet : nom, version, **dépendances** (provider, sqfli
   qui refuse (`nameExists`), et le bouton désactivé pendant l'enregistrement (double appui).
 - **Que se passe-t-il sans internet ?** Tout fonctionne (les données sont locales) sauf GitHub,
   qui affiche un message et « Réessayer ».
-- **Comment savez-vous que ça marche ?** **220 tests automatiques** (`flutter test`), relancés par
+- **Comment savez-vous que ça marche ?** **226 tests automatiques** (`flutter test`), relancés par
   GitHub à chaque envoi de code (la CI, `.github/workflows/ci.yml`).
 - **Comment le code est-il organisé ?** Par fonctionnalité (`lib/features/portfolio`,
   `lib/features/github`), et dans chacune : `data/` (stockage, API), `providers/` (état),

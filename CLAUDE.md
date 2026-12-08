@@ -55,7 +55,7 @@ encore le garde jusqu'à ce que l'utilisateur le supprime (corbeille) ; il ne re
 export PATH="$HOME/flutter/bin:$PATH"      # Flutter n'est PAS dans le PATH
 
 flutter analyze                             # 0 erreur attendu
-flutter test                                # 220 tests
+flutter test                                # 226 tests
 flutter gen-l10n                            # APRÈS toute modif des .arb
 flutter run -d 87E626E0-E743-44A6-8A48-AA716FD7851B --debug   # simulateur iPhone 18 Pro Max
 flutter build ios --release                 # puis: flutter install -d <udid> --release
@@ -171,6 +171,15 @@ iPhone physique « iPhone de fakh » `00008120-000664510C70201E`.
     `onGenerateRoute` (avec `when args is …` pour vérifier l'argument), puis
     `Navigator.pushNamed`. Un test d'écran qui navigue doit fournir
     `onGenerateRoute: AppRoutes.onGenerateRoute` à son `MaterialApp`, sinon la navigation échoue.
+33. **Un widget qui lit `AppColors` doit dépendre du thème**, sinon il n'est pas redessiné à la
+    bascule clair/sombre : la palette change, mais elle ne prévient personne. Cas réel : la barre
+    du bas (`main_shell.dart`) gardait l'ancien fond jusqu'au changement d'onglet → corrigé par
+    `context.watch<ThemeController>()`. Gardé par `test/theme_toggle_test.dart` (couleurs après
+    bascule = couleurs d'un écran ouvert dans ce thème). En test, **ne jamais `await toggle()`** :
+    l'écriture du fichier de préférence ne finit pas dans l'horloge simulée → test bloqué.
+34. **Le SDK Flutter peut disparaître** (cas réel, déc. 2026 : `~/flutter` et `~/.pub-cache` vidés,
+    disque à 95 %). Réinstaller **la version de la CI** : `git clone --depth 1 --branch 3.47.4
+    https://github.com/flutter/flutter.git ~/flutter`, puis `flutter pub get`.
 
 ---
 
@@ -325,6 +334,7 @@ Aucune : l'application ne contacte que l'API GitHub publique, sans clé.
 | Lisibilité & GitHub | 20 nov. 2026 | Plus aucun texte/icône indigo ou violet foncé en thème sombre (audit testé sur profil, À propos, Réglages) ; total GitHub exact (toutes les pages, « Plus de 500 » au-delà) (210 tests) |
 | Clôture | 20 nov. 2026 | Version 1.5.1 sur l'iPhone ; CI rouge (Flutter 3.50 sur GitHub ≠ 3.47.4 en local) réparée en figeant la version : verte |
 | Bilan DS | 23 nov. 2026 | Comparaison au barème de la prof : routes nommées (`app_routes.dart`), formulaire de 1 143 lignes découpé en 6 fichiers, 4 listes dupliquées → `DraftListSection` (220 tests) ; fiche de révision `REVISION_DS.md` pour les questions individuelles (à tenir à jour si le code change) |
+| Thème instantané | 8 déc. 2026 | La barre du bas ne changeait de thème qu'au changement d'onglet : corrigé + test de bascule sur les 3 onglets (226 tests) ; Flutter 3.47.4 réinstallé (SDK disparu) |
 
 ---
 
